@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  .font-serif-official {
+    font-family: 'Cinzel', Georgia, serif;
+  }
+
+  .font-mono-code {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Custom scrollbar for clean utility government dashboard and tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 33, 71, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 33, 71, 0.45);
+}
+
+/* ==========================================================================
+   HIGH CONTRAST MODE (WCAG AAA COMPLIANCE)
+   ========================================================================== */
+.high-contrast {
+  --bg-main: #000000;
+  --bg-surface: #0a0a0a;
+  --text-primary: #ffffff;
+  --text-secondary: #f0f0f0;
+  --accent-yellow: #ffff00;
+  --border-strong: #ffffff;
+}
+
+.high-contrast body,
+.high-contrast #root {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+.high-contrast header {
+  background-color: #000000 !important;
+  border-bottom: 3px solid #ffff00 !important;
+}
+
+.high-contrast section {
+  background-color: #000000 !important;
+  border-color: #ffffff !important;
+}
+
+.high-contrast .bg-white,
+.high-contrast .bg-slate-50,
+.high-contrast .bg-slate-100,
+.high-contrast .bg-blue-50,
+.high-contrast .bg-amber-50,
+.high-contrast .bg-emerald-50,
+.high-contrast .bg-rose-50 {
+  background-color: #0d0d0d !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+.high-contrast .text-slate-900,
+.high-contrast .text-slate-800,
+.high-contrast .text-slate-700,
+.high-contrast .text-slate-600,
+.high-contrast .text-[#002147],
+.high-contrast .text-slate-500 {
+  color: #ffffff !important;
+}
+
+.high-contrast .text-[#856404],
+.high-contrast .text-[#D4AF37],
+.high-contrast .text-amber-800,
+.high-contrast .text-amber-900 {
+  color: #ffff00 !important;
+}
+
+.high-contrast .text-emerald-700,
+.high-contrast .text-emerald-800,
+.high-contrast .text-emerald-900 {
+  color: #39ff14 !important;
+}
+
+.high-contrast .text-rose-600,
+.high-contrast .text-rose-700,
+.high-contrast .text-rose-800 {
+  color: #ff3b30 !important;
+}
+
+.high-contrast button,
+.high-contrast input,
+.high-contrast select,
+.high-contrast textarea {
+  border: 2px solid #ffffff !important;
+  outline-color: #ffff00 !important;
+}
+
+.high-contrast button:focus-visible,
+.high-contrast input:focus-visible,
+.high-contrast select:focus-visible,
+.high-contrast textarea:focus-visible {
+  outline: 3px solid #ffff00 !important;
+  outline-offset: 2px !important;
+}
+
+.high-contrast .border,
+.high-contrast .border-slate-200,
+.high-contrast .border-slate-300,
+.high-contrast .border-slate-100 {
+  border-color: #ffffff !important;
+}
+
+.high-contrast footer {
+  background-color: #000000 !important;
+  border-top: 3px solid #ffff00 !important;
+}
+
+/* ==========================================================================
+   OFFICIAL PRINT STYLING & WATERMARK OVERLAY
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 1.5cm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+    line-height: 1.4 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide all interactive non-document UI */
+  header,
+  footer,
+  nav,
+  aside,
+  button:not(.print-include),
+  input,
+  select,
+  textarea,
+  .no-print,
+  #live-feed,
+  #ticker,
+  .portal-nav-bar,
+  .action-buttons-group {
+    display: none !important;
+  }
+
+  /* Watermark Overlay on Printed Documents */
+  body::before {
+    content: "RDC • DIRECTION GÉNÉRALE DE MIGRATION • DOCUMENT OFFICIEL AUTHENTIFIÉ";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    font-size: 38pt;
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 900;
+    color: rgba(0, 0, 0, 0.05) !important;
+    text-align: center;
+    pointer-events: none;
+    z-index: 99999;
+    letter-spacing: 0.15em;
+    width: 140%;
+    line-height: 1.4;
+    display: block !important;
+    text-transform: uppercase;
+  }
+
+  /* Document Print Wrapper High Contrast */
+  .printable-document,
+  .print-surface,
+  .printable-receipt {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .printable-document * {
+    color: #000000 !important;
+    border-color: #000000 !important;
+  }
+
+  /* QR Code sharp rendering */
+  svg, img {
+    max-width: 100% !important;
+    filter: contrast(150%) !important;
+    page-break-inside: avoid;
+  }
+
+  /* Table styling on print */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    border: 1.5px solid #000000 !important;
+  }
+
+  th, td {
+    border: 1px solid #000000 !important;
+    padding: 6pt 8pt !important;
+    color: #000000 !important;
+  }
+
+  th {
+    background-color: #f0f0f0 !important;
+    font-weight: bold !important;
+  }
+}
+
